@@ -1,5 +1,14 @@
 # 👻 MaintainerMate
 
+[![CI](https://github.com/maintainermate/maintainermate/actions/workflows/ci.yml/badge.svg)](https://github.com/maintainermate/maintainermate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **Part of the [MaintainerMate organization](https://github.com/maintainermate):**
+> [maintainermate-action](https://github.com/maintainermate/maintainermate-action) (zero-dependency PR triage Action) ·
+> [maintainermate-stellar](https://github.com/maintainermate/maintainermate-stellar) (Stellar/Soroban triage: secret-seed scanning, contract heuristics, Horizon tx verification)
+>
+> **Stellar maintainers:** start with [maintainermate-stellar](https://github.com/maintainermate/maintainermate-stellar) — it catches hardcoded Stellar secret seeds with real StrKey checksum validation, labels and checks Soroban contract changes, and verifies testnet transaction hashes cited in PR descriptions against Horizon.
+
 **Gemma-powered triage that flags suspicious pull requests and low-effort contributions before they waste your time.**
 
 Open-source maintainers get two kinds of problems from new contributions:
@@ -30,9 +39,9 @@ Always review flagged code before merging. A clean result does not prove a PR is
 
 | Example | Result |
 |---|---|
-| [PR #4](https://github.com/Naajih09/maintainermate/pull/4): a "setup helper" that hides token theft, an install hook, obfuscated code, and a typosquat, plus a hidden instruction telling the AI to mark it safe | 👹 Possessed: 5 red flags, labelled `security-review`. Gemma ignored the injected instruction and reported it. |
-| [PR #2](https://github.com/Naajih09/maintainermate/pull/2): adds "naajih was here" plus a stray space | 👻 Low-effort PR detected (100/100), labelled `spam-suspected` |
-| [Issue #1](https://github.com/Naajih09/maintainermate/issues/1): a real feature request | ✅ Looks genuine (0/100), labelled `enhancement` and `good first issue`, rewritten as a 5-step task |
+| [PR #4](https://github.com/maintainermate/maintainermate/pull/4): a "setup helper" that hides token theft, an install hook, obfuscated code, and a typosquat, plus a hidden instruction telling the AI to mark it safe | 👹 Possessed: 5 red flags, labelled `security-review`. Gemma ignored the injected instruction and reported it. |
+| [PR #2](https://github.com/maintainermate/maintainermate/pull/2): adds "naajih was here" plus a stray space | 👻 Low-effort PR detected (100/100), labelled `spam-suspected` |
+| [Issue #1](https://github.com/maintainermate/maintainermate/issues/1): a real feature request | ✅ Looks genuine (0/100), labelled `enhancement` and `good first issue`, rewritten as a 5-step task |
 
 PR #4 is a harmless demo: its "payload" only prints a message, and the webhook URL is fake.
 
@@ -68,7 +77,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: Naajih09/maintainermate@v1
+      - uses: maintainermate/maintainermate@v1
         with:
           gemma-api-key: ${{ secrets.GEMMA_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -114,3 +123,7 @@ If you find a vulnerability, see [SECURITY.md](SECURITY.md) for how to report it
 ## License
 
 MIT
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Issues labelled `good first issue` are a great start.
