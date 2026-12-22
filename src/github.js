@@ -16,7 +16,11 @@ function client(token) {
     });
     if (!res.ok) {
       const detail = (await res.text()).slice(0, 300);
-      throw new Error(`GitHub ${method} ${path.split("?")[0]} failed with status ${res.status}: ${detail}`);
+      const err = new Error(
+        `GitHub ${method} ${path.split("?")[0]} failed with status ${res.status}: ${detail}`
+      );
+      err.status = res.status;
+      throw err;
     }
     return res.status === 204 ? null : res.json();
   }
@@ -42,6 +46,24 @@ function client(token) {
     updateComment: (repo, id, body) => gh("PATCH", `/repos/${repo}/issues/comments/${id}`, { body }),
     addLabels: (repo, n, labels) => gh("POST", `/repos/${repo}/issues/${n}/labels`, { labels }),
     getViewer: async () => (await gh("GET", "/user")).login,
+    // Reads the optional per-repo guidelines file from the default branch
+    // (no ref, so a PR can't change the rules that judge itself). Returns
+    // null when the file doesn't exist or isn't a regular file.
+    getCustomPrompt: async (repo) => {
+      let data;
+      try {
+        data = await gh("GET", `/repos/${repo}/contents/.github/maintainermate.md`);
+      } catch (err) {
+        if (err.status === 404) return null;
+        throw err;
+      }
+      if (!data || data.type !== "file" || typeof data.content !== "string") return null;
+      const text =
+        data.encoding === "base64"
+          ? Buffer.from(data.content, "base64").toString("utf8")
+          : data.content;
+      return text.trim() ? text : null;
+    },
   };
 }
 
