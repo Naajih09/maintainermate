@@ -93,6 +93,10 @@ jobs:
 | `labels` | `bug,enhancement,documentation,question,tests,refactor,dependencies` | Labels Gemma may choose from |
 | `spam-threshold` | `70` | Score from 0 to 100 at or above which `spam-suspected` is added |
 
+## Project-specific guidelines
+
+Add a `.github/maintainermate.md` file to your repo with your project's rules — coding style, what counts as a low-effort PR here, areas that need extra care — and MaintainerMate includes it in the prompt for both PR and issue triage, so its judgments match your project. The file is read from your default branch through the GitHub API, so a PR can't change the guidelines that judge itself. Guidelines tune style and spam criteria only; they can't override the security checks. If the file doesn't exist, behavior is unchanged.
+
 ## Try it locally
 
 No install needed (zero dependencies, Node 20+):
